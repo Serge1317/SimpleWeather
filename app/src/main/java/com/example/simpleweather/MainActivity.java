@@ -30,7 +30,7 @@ import kotlin.Suppress;
 public class MainActivity extends AppCompatActivity {
 
     private ActivityMainBinding b;
-    private final static String API_KEY = "351ff27eb841e696eb74ada5e3ab1a4f";
+    private final static String API_KEY = BuildConfig.API_KEY;
 
     @SuppressWarnings("deprecation")
     @Override

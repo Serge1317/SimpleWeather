@@ -2,6 +2,25 @@ plugins {
     id 'com.android.application'
 }
 
+def noKey = "NO_KEY"
+def api_key = noKey
+
+def api_file = file("src/APP_API_KEY.txt")
+def  api_properties = new Properties()
+
+if(api_file.canRead()){
+    api_properties.load(new FileInputStream(api_file))
+
+    if(api_properties != null){
+        if(api_properties.containsKey('API_KEY_W')){
+        api_key = api_properties['API_KEY_W']
+        }
+    }
+}
+if(api_key == noKey){
+    api_key = '"INSERT_YOUR_API_KEY_HERE"'
+}
+
 android {
     namespace 'com.example.simpleweather'
     compileSdk 33
@@ -14,6 +33,12 @@ android {
         versionName "1.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+        buildConfigField "String", "API_KEY", api_key
+        resValue "string", "API_KEY", api_key
+    }
+    buildFeatures{
+        buildConfig = true
     }
 
     buildTypes {
